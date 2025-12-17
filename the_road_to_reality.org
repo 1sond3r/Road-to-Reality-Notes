@@ -1,0 +1,263 @@
+:PROPERTIES:
+:ID:       8e340854-0e12-4b8e-8166-83312ce53a90
+:END:
+#+title: The Road To Reality
+
+* Organisation
+Process:
+Read and take notes of each section. Flag where more detail is needed within the heading of those notes. Try to solve problems provided by R2R. Then, use other resources to fill in gaps.
+
+- Read up to where things start getting bonkers
+- Go back and do R2R problems to the best of your ability
+- Fill in gaps with other resources
+- Repeat!
+
+Todos:
+- [ ] Read up to where things start getting bonkers
+- [ ] Go back and do R2R problems to the best of your ability
+- [ ] Fill in gaps with other resources
+- [ ] Repeat!
+
+
+* An Ancient Theorem and a Modern Question
+Problems Done
+** 2.2 Euclid's Postulates
+1. There exists a unique straight line segment connecting any two points
+2. Any straight line segment is infinitely extensible
+3. There exists a circle with any centre and any value for its radius
+4. All right angles are equal
+5. If two straight lines intersect another straight line such that the sum of the interior angles formed are less than two right angles, a and b will intersect.
+
+These ensure the congruence, homogeneity and isotropy of space. Forth postulate: all right angles are the same, in the sense that any rigid body transposed will maintain congruence with itself at a different location.
+
+The second and third ensue there are no "gaps" in space, and that it is infinite.
+
+** 2.4 Hyperbolic Geometry : Conformal Picture
+Pythagorean geometry relies on the parallel postulate: it ensures that all triangle's areas are in proportion to the squares of their corresponding linear dimensions. For example, we can prove pythagoras by turning one right-angled triangle into two similar triangles whos sum is the original triangle. The existence even of similar triangles (I.E, triangles of different sizes but the same angles) is a result of the parallel postulate. In Hyperbolic, the triangle's area is actually determind by its angles.
+
+Conformal Representation of Hyperbolic Geometry
+[[attachment:tiling_425_fp_01.png]]
+
+In the conformal representation, the bounding circle represents infinity, and "straight lines" are geodesics, euclidian circles which meet the bounding circle at a right angle.
+
+This is called conformal, because it preserves angles. Two lines which meet each-other at an angle meet in our euclidian conception of an angle.
+
+It would appear that the angles of a triangle in this geometry, formed by three insersecting lines, would be short of $\pi$.
+
+Indeed, the shortfall is proportional to the triangle's area:
+
+$$\pi -(\alpha + \beta + \gamma ) = CA$$
+
+Where A is the area and C is some constant, our "units." We can always scale things such that C = 1.
+
+The hyperbolic distance between points A, B inside the circle is:
+
+$$\log{\frac{QA \cdot PB}{QB \cdot PA}} \cdot C^{-\frac{1}{2}}$$
+
+Where P and Q are points where the Euclidian circle through A and B meets the bounding circle at right angles. C again is some constant, which we will come later to call the /pseudo-radius/.
+
+This geometry has all the properties of euclidian geometry apart from the parallel postulate.
+
+** 2.5 Other Representations of Hyperbolic Geometry
+The projective model again uses the circle of the euclidian plane as a boundary, but now hyperbolic straight lines are depicted as euclidian straight lines and not arcs. This comes at the cost of hyperbolic angles no longer being the same as Euclidian angles.
+
+[[attachment:A-triangle-tesselation-in-the-hyperbolic-plane-drawn-in-the-Beltrami-Klein-projective.png]]
+
+In this representation, the hyperbolic distance between A, B is given by:
+$$\log{\frac{RA \cdot SB}{RB \cdot SA}}$$
+
+Where R and S are now where the extended line of A, B intersects with the bounding circle. We can transform between the conformal and projective picture by means of an expension from the centre of the circle by an amount given by:
+
+$$\frac{2R^2}{R^2 + r^2_c}$$
+
+Where R is the radius of the bounding circle and $r_c$ is the euclidian distance out from the centre of the bounding circle.
+
+This can also be achieved by means of a stereographic projection from the south pole of a sphere. A stereographic projection is one which is conformal, so that it preserves angles, and it sends circles to circles. This was disovered by Beltrami. I will not provide an image because I cannot be bothered.
+
+In hyperbolic, squares angles will not be equal to a right angle, and in fact their angles will depend on their area like triangles.
+
+** 2.6 Historical Aspects of Hyperbolic Geometry
+Saccheri tried to prove the fifth postulate from the other four in 1733, ultimately this was a failure. He tried to use proof by contradiction, but instead found a consistant geometry. Penrose thinks which anything which is consistant has a sort of mathematical, platonic reality.
+
+Lambert proposed that such geometry can exist on a "sphere of imaginary radius" I.E, one whose squared radius is negative.
+
+In this way -C becoms the "gaussian curvature" of the hyperbolic plane. Notice that this formula:
+$$\pi -(\alpha + \beta + \gamma ) = CA$$
+describing area on a hyperbolic plane, and this formula:
+$$\frac{(\alpha + \beta + \gamma ) - \pi}{R^2} = A$$
+Which describes the area of triangles on a sphere are very similar. In some sense, if we let R = i, we get the other. I.E, an imaginary radius of the sphere. Hense, /pseudo radius/.
+
+We can kind of approximate this with a "pseudo-sphere", which is formed by performing a rotation around the x axis of a tractrix. This is like a rod being dragged along the x axis. See this video: https://www.youtube.com/watch?v=nQ2PeqGkQfk&t=83s.
+
+This object has a constant negative gaussian curvature. But it can only ever describe a finite part of the hyperbolic plane.
+
+* 4: Magical Complex Numbers
+** 4.2 Solving Equations with Complex Numbers
+In general, the complex number:
+$$\sqrt{\frac{1}{2}(a+ \sqrt{a^2 + b^2})} +i\sqrt{\frac{1}{2}(-a+ \sqrt{a^2 + b^2})} $$
+Squares to a + ib. I.E, this is the general square root of a complex number. (And its negative).
+
+Fundamental theorem of algebra: every polynomial equation must have complex number solutions of the form $a_0 + a_1 z + a_2 z^2 + \dots$ Cool that we get this all for free just from finding the solution to $$ 1+z^2=0 $$
+
+Its interesting that to solve cubic with only real coefficients and solutions, we have to travel through the scary world of complex numbers.
+
+** 4.3 Convergence of Power Series
+We kind find out the general solution of a convergent series, for example:
+$$1 + x^2 + x^4 + x^6 + x^8 + \dots = (1-x^2)^{-1}$$
+I.E, this works for numbers x less than 1. However, what is the meaning when we use x is greater than 1? For instance, when x = 2, the general solution gives us that the sum = -1/3. Apparently, this is because the "answer" isn't actually infinite when x = 2, but rahter we cannot "reach" it but successively summing.
+
+Is this absurd? This appears to be a sum which can never be negative. Apparently these sums appear in physics and these "absurd" results make good predictions.
+
+To see how complex numbers play into this, consider the function $(1+x^2)^{-1}$
+The series expression for this is: $$1 - x^2 + x^4 - x^6 + x^8 + \dots = (1+x^2)^{-1}$$
+
+If we were to plot successive terms and compare them to the series sum, we see that there is overlap for a time before significant divergence. Only in the full sum does the function accurately represent the series. We see here, even with real numbers, there is some discrepancy with doing the sum and and "answer." Any finite sum will appear to diverge here, when really it converges. It flaps wildly up and down. I.E when x = 2, the terms are 1, -3, 13, -51, 205, -819. . . etc. Not convergent.
+
+** Caspar Wessel's Complex Plane
+We can now think of a complex plane I.E, x = iy. Our power series are now function of the complex variable z, rather than the real x. We can now ask for locations in the complex plane where the series converges and diverges
+
+It is a remarkable fact, that for any complex power series, there is a complex "circle of convergence" centred at 0. Any z outside of that circle diverges, and vice-versa. In order to find this circle, we find the location of the singularities in the complex plane, and draw the largest circle centred at the origin which contains no such singularity.
+
+For for our first expression, there are singularities at +1 and -1. For our second expression, they are at +i and -i. These singularities are at the "poles" of the unit circle of convergence. Any number plugged into the series outside of this circle causes the series to diverge.
+
+* 5: Geometry of Logarithms, Powers and Roots
+** Geometry of complex algebra
+- The points 0, w, w+z and z are the verticies of a parallelogram (obvious)
+- The triangles with verticies 0, 1 w and 0, z, wz are similar (I.E, expansion and rotation)
+
+  When z = i, the "multiplication map" is simply a rotation by a right angle in the complex plane.
+
+We could just as easily represent this with polar coordinates, with $x=rcos(\theta)$ and $y=rsin(\theta)$. Thus $r^2 = x^2 + y^2$ and $\theta = tan^{-1}(\frac{y}{x})$.
+
+We can think of theta as some bound thing between 0 and 2 pi, for example, or some arbitrary "argument" for whom adding two pi always changes nothing. This second interpretation is more profound, because we can always "loop round" several times.
+
+** The idea of Complex Logs
+With this, we can show that multiplying two complex numbers multiplies their moduli and adds their arguments. As far as arguments are concerned, we have converted multiplication into addition. In some sense, the argument of a complex number really is logarithm, apparently.
+
+In some sense, in the same way that logs "turn multiplication into adittion," exponentiation "turns adittion into multiplication." For example: $b^{m+n} = b^m \times b^n$. We want a conception of "complex exponentiation" so that this property holds for complex exponents z and w. Explicative definition.
+
+In the same way we want this relation to hold when m = 0, we have to define $b^0=1$, and $b^{-1} = \frac{1}{b}$ we do the same for complex numbers. We have to generalise to other types of objects, maintaining the properties of the operation we want to keep, and perhaps jettisoning some "intuition" in the process if it produces a more fruitful result. Another example, we can conclude that $(b^z)^n = b^{zn}$ from repeated multiplication. If we allow z = 1/n, we find that $b^{1/n}$ is the nth root of b. Because it takes $b^{1/n}$ being multiplied by itself n times to make b. $b^{m/n}$ thus becomes the mth power of the nth root of b. This avoids complex numbers as long as b is positive.
+
+We require a definition for $b^p$ such that for all complex numbers p, q and b with b not equal to zero:  $$b^{p+q} = b^p \times b^q$$.
+
+We can then hope to define the logarithm to the base b, such that $z=log_bw$  if  $w=b^z$. And thus that $log_b(p \times q) = log_bp + log_bq$.
+
+** Multiple Valueless, natural logs
+In general $b^p$ will be many valued, much like $b^{1/2}$ I.E, $\pm \sqrt{b}$. Or n different values for $b^{1/n}$. Or infinite for an irrational!
+
+Remember that $e = 1 + \frac{1}{1!} + \frac{1}{2!} + \frac{1}{3!} \dots$
+Such that $e^z = 1 + \frac{z}{1!} + \frac{z^2}{2!} + \frac{z^3}{3!} \dot$
+This has an infinite circle of convergence. And the exponentiation property we want:
+$$e^{a+b} = e^a \times e^b$$.
+And it can also be shown that $e^{z+2\pi i} = e^z$. Because $e^{2\pi i}=1$. Because  $e^{i\theta} = \cos{\theta} + i\sin{\theta}$ because of taylor series, remember dummy? I forgot how amazing this is.
+
+$$
+e^{z} = \sum_{n=0}^{\infty} \frac{z^n}{n!}
+$$
+
+Substitute \( z = ix \):
+$$
+e^{ix} = \sum_{n=0}^{\infty} \frac{(ix)^n}{n!}
+$$
+
+Split into even and odd terms:
+$$ e^{ix} = \sum_{n=0}^{\infty} \frac{(ix)^{2n}}{(2n)!}       + \sum_{n=0}^{\infty} \frac{(ix)^{2n+1}}{(2n+1)!}$$
+
+Simplify the powers of \(i\):
+$$
+i^{2n} = (-1)^n, \quad i^{2n+1} = i(-1)^n
+$$
+
+Substitute back:
+$$
+e^{ix} = \sum_{n=0}^{\infty} (-1)^n \frac{x^{2n}}{(2n)!} + i \sum_{n=0}^{\infty} (-1)^n \frac{x^{2n+1}}{(2n+1)!}$$
+
+Recognise the series for sine and cosine:
+$$
+e^{ix} = \cos(x) + i\sin(x)
+$$
+
+
+If we let b = e, the series defines $b^{1/2}$ as positive. The "solution" for $e^{1/2}$ isn't given by asking the question "what times itself makes e" but rather only derives from plugging in the value of 1/2 into the power series. This power series will spit out a positive number. This gives us an unambiguous base to work from.
+
+Let us use this definition of $e^z$ to find an unambiguous logarithm. $z=\log{w}$ if $w=e^z$. This is the natural logarithm. We find that $\log{ab} = \log{a}+\log{b}$. Simply from letting $a=e^z$ and $b=e^w$. Thus, $\log{e^{z+w}} = \log{e^z} + \log{e^w}$  etc.
+
+It turns out that for any complex number w, apart from 0, there does always exist a z such that $w=e^z$, so that $\log{w}=z$. On the catch that there is more than one answer.
+
+ If we let w have a polar representation, it turns out that  $z = \log{w} = \log{r}+i\theta$. The modulus being a simple log is intuitive, but the argument being a simple addition is surprising. It is hard to explain why this happens. But is does demonstrate how arguments are sort of like logs.
+
+Since theta is many-valued (we can always add/subtract 2pi, remember), z is many-valued. From this we can get $w=e^z=e^{\log{r}+i\theta}=re^{i\theta}$. Cool. From this, all of our exponentiation rules follow.
+
+$e^{i\theta} = \cos{\theta} + i\sin{\theta}$ we can work out our angle rules quickly by exponentiation rules, and expanding out into real and imaginary parts. Letting $\theta = a+b$:
+$\cos(a+b) = \cos{a}\cos{b}-\sin{a}\sin{b}$
+$\sin(a+b) = \sin{a}\cos{b}+\cos{a}\sin{b}$
+etc
+
+** Complex Powers
+Since for any $\log w$, we can simply at any integer multiple of $2\pi i$ to get another "allowable" answer. we can multiply any choice of $w^z$ by $e^{z \cdot 2\pi i}$ to get another "allowable" answer for $w^z$. Since, $z\log w + z \cdot 2 \pi i = z\log w$ means that $e^{z \log w} + e^{z \cdot 2 \pi i} = e^{z \log w} = w^z$. This makes funny shapes, "logarithmic spirals."
+
+When we have log(1) = $$ e^{\frac{ 2 \pi r i}{n}} $$ with r = 1, 2, 3, etc. We have nth roots of unity around the unit circle. This is because log(1) can be any integer multiple of $2 \pi i$. Thus, 1 can be e to the power of any of those answers. Since $1 = 1^{1/n}$ , we get $1 = 1^{\frac{1}{n}}=e^0+e^{\frac{2 \pi i}{n}} +e^{\frac{4 \pi i}{n}} \dots$ etc. This gives n unique values for 1.  These apparently constitute a finite multiplicative group, or cyclic group. We n n quantities such that multiplying any two of them together gets us another one, as well as divide. This is because they represent symmetrical rotations of the ngon clockwise and counterclockwise onto itself.
+
+* 6: Real Number Calculus
+** What is a function:
+To Euler, a function would be something we can write down explicitly like $x^2$ or $sin(x)$, etc. But really, we can conceptualise functions as a sort of "look up table", where each element in the domain is uniquely mapped to some element in the co-domain. But what was euler getting at with his notion of a function? Why does $|x|$ feel "wrong" somehow? Its because it doesn't have a well-defined slope at the origin! In other words, there is an "angle." A "infinitely smooth" is well defined for all its derivatives, (and so also has a nice algebratic power series representation!)
+
+A function is $C^n$-smooth if it can be differentiated n times at each point of its domain.
+
+But what about functions like $\frac{1}{x}$? Euler would have considerd this a good function even though it isn't even /defined/ at the origin! But Euler likes it because it can be, in some sense, "written down."
+
+What about the function $h(x)= 0$ if x ≤ $0$ and $h(x) = e^{1\frac{1}{x}}$ ? This is a very smooth function, even at the origin, but it is not "one function" in the eutherian sense. Even if the gluing job is excellent.
+
+** Power Series and Analycity
+One way of solving this is simply demanding that our function $f(x)$ be extendable to a complex variable z such that $f(z)$ is smooth in the sense that it need be only /once/ differentiable with respect to z. Which is quite amazing. You may be able to see why. In the "3d" picture, extending into z plane, two different functions which are smooth together in the real plane will probably not intersect nicely in "3d".
+
+Or, we can use ->
+Maclaurin's Series:
+$f(x) = a_0 + a_1x +a_2x^2 + a_3x^3\dots$
+Where $a_0 =f(0), a_1=\frac{f'(0)}{1!}, a_2=\frac{f''(0)}{2!}, a_3=\frac{f''(0)}{3!}\dots$
+Because, if we imagine differentiating $f(x)$ and setting the result to zero, all terms with x will drop out, so we get only the a terms.
+
+Using this, and trying to apply it to the $h(x)$ we defined before, we find that all terms come to zero!! So there is no power series representation! Because, at $h(0)$, we know that any tiny nudge in the x+ or x- direction still must be zero, which means the gradient must be zero, which makes all the terms zero. 0 + 0 + 0 + 0 clearly does not sum up to $e^{\frac{-1}{x}}$.
+
+We can shift Maclaurin's Series by p to make a Taylor series. In a sense, we "shift" a point of interest to the origin:
+$f(x) = a_0 + a_1(x-p) +a_2(x-p)^2 + a_3(x-p)^3\dots$
+Where $a_0 =f(p), a_1=\frac{f'(p)}{1!}, a_2=\frac{f''(p)}{2!}, a_3=\frac{f''(p)}{3!}\dots$
+We call this a power series expansion about p, and $f$ is analytic at p if there exists such a power series representation. If the function is analytic at all points, we call it an analytic function. In some sense, this is even "smoother" than infinitely smooth, differentiable functions. Because it captures this notion of "oneness" which Euler liked. We can't use two different analytic functions together.
+
+However, this still doesn't quite capture our intuition for functions like $\frac{1}{x}$. Which is not analytic at the origin. From the point of view of complex numbers, however, it certainly is.
+** Differentiation Rules
+"Leibniz Law" I.E, product rule:
+$d\{f(x)g(x)\}=f(x)dg(x)+g(x)df(x)$
+
+Chain rule (omg haven't used that term in a while!):
+$d\{f(g(x))\}=f'(g(x))g'(x)dx$
+
+Quotient Rule (combining these)
+$d(\frac{f(x)}{g(x)}) = \frac{g(x)df(x)-f(x)dg(x)}{g(x)^2}$
+
+etc.
+
+** Integration
+"The Fundemental Theorem of Calculus" : Integration is the reverse of differentiation and vice-versa.
+Think about it this way: $f'(x)$ is obtrained from $f(x)$ because the former plots the slope of the latter. If we think of a tiny strip of $f'(x$) bounded by $a$ and $b$ with an infinitesimal difference, the area of that strip will essentially be $b-a$ (I.E $dx$) times the height of the strip. What is the height of the strip? Since $f'(x)$ is telling us the rate $f(x)$ /changes/ its own hight, the height of the strip will be equal to the rate of change of $f$ at that point. IE $\frac{df}{dx}(a)$. So, multiplying them together $(\frac{df}{dx} \times dx)$ gives us $df$ or, $f(b)-f(a)$. If we imagine a much larger strip, the area will be the mean value of $f'(x)$ over the interval (the mean "height" of $f'(x)$) times the length of the interval $b-a$. Now, this mean value represents what? I am not going to put it precisely, but it seems intuitive that it would be equal to the average rate of change of $f(x)$ over that same interval. If that is the case (and it is), then this value represents the gradient of a straight line connecting points $f(a)$ and $f(b)$. If we then multiply that gradient by $b-a$ (the big $dx$, which gives us our area of $f'(x)$) we get the big $dy$ which is $f(b)-f(a)$!
+
+Since integration is only concerted with changes, there is a floating "constant" term which is left undefined.
+
+Integration is more concerted with broad stucture than differentiation. Any continuous function (A $C^0$ function whose domain is a closed interval can be integrated) and we can keep on integrating forever and getting smoother and smoother curve yeah baby. Not at all true for differentiation, which just makes things harder.
+
+* 7 Complex Number Calculus
+In order for a complex function $f(z)$ to have a notion of a "slope" make consistant sense, it needs to satisfy the Cauchy-Reimann equations, which involves derrivates of the imaginary and real parts of z. Once we have this, we can do something cool called contour integration. In defining this contour integration, we get a nice formula expressing the N'th derivative of the complex function, for free! So, in effect, one differentiation gives us all of them!
+
+With these derivatives, we can get a taylor series for $f(z)$. This has a "circle of convergence" in the complex plane throughout which $f(z)$ is defined and differentiable. (so it stops short of singularities and the like) With these we can "tile" or analytically continue the entire complex plane and give nice values to $f(z)$. So, basically, if $f(z)$ is smooth somewhere, it is smooth everywhere and analytic and great. From this perspective $\frac{1}{x}$ is clearly analytic.
+
+Functions which are complex smooth or complex analytic in this sense are called Holomorphic. Once you know one part of a holomorphic function, you know every part.
+
+  Holomorphic = Complex Differentiable
+
+  A function $f(z)$ is holomorphic at a point if it's complex differentiable there, meaning:
+  $$\lim_{h \to 0} \frac{f(z+h) - f(z)}{h}$$
+  exists, where $h$ is a complex number that can approach 0 from any direction in the complex plane.
+
+  This "any direction" requirement is incredibly restrictive. In the real case, we only need left and right limits to match. In the complex case, there are infinitely many directions.
+
+Complex numbers are not introducting a new dimension! The complex plane is just like the numberline of the complex numbers, not R3. This is why we have Cauchy-reihmen equations to satisfy, we want our complex numbers to behave like numbers, and not like points in a space. If we break them, we get pretty boring multivariable real calculus.
