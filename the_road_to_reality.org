@@ -2,6 +2,7 @@
 :ID:       8e340854-0e12-4b8e-8166-83312ce53a90
 :END:
 #+title: The Road To Reality
+#+filetags: :RtR:
 
 * Organisation
 Process:
@@ -17,7 +18,6 @@ Todos:
 - [ ] Go back and do R2R problems to the best of your ability
 - [ ] Fill in gaps with other resources
 - [ ] Repeat!
-
 
 * An Ancient Theorem and a Modern Question
 Problems Done
@@ -245,7 +245,7 @@ Since integration is only concerted with changes, there is a floating "constant"
 
 Integration is more concerted with broad stucture than differentiation. Any continuous function (A $C^0$ function whose domain is a closed interval can be integrated) and we can keep on integrating forever and getting smoother and smoother curve yeah baby. Not at all true for differentiation, which just makes things harder.
 
-* 7 Complex Number Calculus
+* 7: Complex Number Calculus
 In order for a complex function $f(z)$ to have a notion of a "slope" make consistant sense, it needs to satisfy the Cauchy-Reimann equations, which involves derrivates of the imaginary and real parts of z. Once we have this, we can do something cool called contour integration. In defining this contour integration, we get a nice formula expressing the N'th derivative of the complex function, for free! So, in effect, one differentiation gives us all of them!
 
 With these derivatives, we can get a taylor series for $f(z)$. This has a "circle of convergence" in the complex plane throughout which $f(z)$ is defined and differentiable. (so it stops short of singularities and the like) With these we can "tile" or analytically continue the entire complex plane and give nice values to $f(z)$. So, basically, if $f(z)$ is smooth somewhere, it is smooth everywhere and analytic and great. From this perspective $\frac{1}{x}$ is clearly analytic.
@@ -255,9 +255,136 @@ Functions which are complex smooth or complex analytic in this sense are called 
   Holomorphic = Complex Differentiable
 
   A function $f(z)$ is holomorphic at a point if it's complex differentiable there, meaning:
-  $$\lim_{h \to 0} \frac{f(z+h) - f(z)}{h}$$
+ $$\lim_{h \to 0} \frac{f(z+h) - f(z)}{h}$$
   exists, where $h$ is a complex number that can approach 0 from any direction in the complex plane.
 
   This "any direction" requirement is incredibly restrictive. In the real case, we only need left and right limits to match. In the complex case, there are infinitely many directions.
 
 Complex numbers are not introducting a new dimension! The complex plane is just like the numberline of the complex numbers, not R3. This is why we have Cauchy-reihmen equations to satisfy, we want our complex numbers to behave like numbers, and not like points in a space. If we break them, we get pretty boring multivariable real calculus.
+
+If we integrate a complex formula between two points, many paths are equivalent if the domain has no "holes" in it. There needs to be a homologous deformation not a homotopic one.
+Homologous
+Homotopic
+
+Contour integrals are a constant. I.E, integration around a hole in the domain. Any integeral around the domain can be turned into a contour (the rest cancels out). Can be clockwise and anticlockwise. This is in part due to the multivariedness of complex logs. $\int\frac{1}{z}=\log(z)$. Going around the origin increases our integral by 2pi, like the complex log. (hole in middle of 1/z).
+
+One of Cauchy conditions is that we can express value of origin with contour around origin. We can expland this to nth derrivative, put this into Mcclauren series, and find it equals F(z). Can only do this within circle convergence. But can tile many circles accross plane to analytically continue function with hole at origin, for example. (singularity)
+
+If we do this though, we can often add 2pi or something to our result, if we continue around a singularity. This leads to Reimann surfaces.
+
+open region
+
+* 8: Riemann surfaces and complex mappings
+Holomorphic functions don't rest easily with a normal definition of a function which maps from a fixed domain to a definite target space. We cut log(z) unfairly! Reiman kind of tries to make this intelligible.
+
+Branch point: the point which the different values spiral around. For log(z), 0. Are branch points singularities necessarally?
+
+conformal = angle preserving =  shape preserving for infinitisimal circles.
+
+If turns out that if we have a map from z to w, it is holomorphic iff it is conformal! I.E, if we zoom in on a tiny region of z mapped to w, it will be a linear map. I.E, a expansion + rotation. Pretty cool.
+
+Obviously $w = az + b$ is an example of a conformal map (in fact, big circles are also preserved!)
+
+But $w = z^{-1}$ is another. Maps actual circles to actual circles. An "inversion." Reciprocal function.
+Bilinear or mobius transformation more general.
+
+$$w = \frac{az+b}{cz + d}$$
+
+maps entire complex plane with -d/c removed to plane with a/c removed. At both these points, the function = infinity at z = -d/c and w = a/c respectively. What if we made infinity a point?? Then everything is mapped to everything!!
+
+Reimann sphere!!!
+
+w = 1/z and z = 1/w maps coordinate lines to circles (circle to circle, becuase lines are big circles)
+
+This is a stereographic projection! Z plane equatorial. Project from north/south pole to other side of sphere. We get the real line as a real circle. Epic. The sphere is a reiman sphere.
+
+: NGL the whole projection thing I don't entirely get
+
+Reimann sphere is compact, spiral not. If a branch point is of a finite order it can be made compact (like torus) by mapping infinities to one another.
+
+Classification of Reimann surfaces:
+Genus: number of handles. Sphere = 0, torus 1, etc.
+
+Not all reiman surfaces with the same genus are "the same." They cannot necessarally be transformed holomorphically. For example, really skinny vs really fat toruses are not simply different scales of eachother. We need a discrete mapping which breaks shapes.
+
+The modulus (moduli) are the parameters which change the mapping. For the torus is the fatness/skinniness. (1 modulus) For genus 2 there are three (pretsel).
+
+All genus 0 surfaces can be mapped to sphere (no moduli). By analogue, the Riemann mapping theorem states that any close non-intersecting loop in the complex plane can be mapped to a circle.
+
+This means any three points in the plane can be mapped to a circle (preserving ordering). Or, one pont a on the loop to one point a' on the circle, and one point j in the loop and one point j' /inside/ the circle. Unqiuely determines mapping. I can see that
+
+We can also way that for any loop, the outside of the loop can me mapped to the outside of the unit circle (okay).
+
+** Reimann Sphere
+The sphere sits on top of the plane, south pole touching the origin. The equator is at height 1/2 (for a unit sphere), and lines from the north pole through the equator happen to hit the plane at distance 1 from the origin—giving you the unit circle.
+Then everything follows:
+
+Southern hemisphere (between south pole and equator) → inside the unit disk
+Northern hemisphere (between equator and north pole) → outside the unit disk
+North pole itself → ∞
+
+We map the north pole to infinity, draw lines from it such that lines from the north pole going through the equator hit the unit circle in the complex plane. This is our 1-to-1 mapping.
+
+! If θ is the angle measured from the south pole (so θ = 0 at south pole, θ = π/2 at equator, θ = π at north pole), then the radial distance on the plane is:
+r = tan(θ/2)
+Check it:
+
+South pole: θ = 0 → r = tan(0) = 0 ✓
+Equator: θ = π/2 → r = tan(π/4) = 1 ✓
+North pole: θ = π → r = tan(π/2) = ∞ ✓
+
+Crucially, "inside" and "outside" become symmetric—the interior of the unit circle and the exterior (plus ∞) are just the two hemispheres.
+
+The real line is a great circle on the sphere.
+
+* 9: Fourier Decomposition and Hyperfunctions
+
+$$e^{\frac{2\pi i\chi}{l}$$ is periodic with period l. But also has higher harmonics, sin(3x) for example has a period 2pi but higher harmonics at 2pi/3. We are interested in "pure tones" I.E, fundemental frequencies.
+
+Angular frequency $\omega =2 \pi / l$. We want to decompose periodic function into a pure tone and its higher harmonics (2, 3, 4, etc): $f(\chi) = c + a_1cos(\omega\chi) + b_1sin(\omega\chi) + a_2cos(2\omega\chi) + b_2sin(2\omega\chi) \dots$
+
+Or, if we sum from $-\infty$ to $\infty$, with $F(z) = F(e^{i\omega\chi})=f(\chi)$:
+$$F(z) = \sum \alpha_r z^r$$
+Where $a_r = \alpha_n + \alpha_{-n}$ and $b_n = i\alpha_n - i\alpha_{-n}$ and $c = \alpha_0$.
+(this result just comes from considering that the compliment of a complex number just negates the imaginary component)
+
+Then there's a load of shit about considering fourier series as being defined on a cicle (producing periodicity) instead of a plane. The period just being a circumference. Since the argument gives us the relative magnitude of a point. This can then be extended to a Reimann sphere in a way which I do not understand. You get an annulus of convergence. I should return to this but on the first pass I will skip it.
+
+Now we consider the Fourier transform: this is just when our period l tends to infinity. This removes the need of having periodicity, and instead have "surprising" signals.
+
+If we imagine increasing the period from an initial value of $2\pi$ ($\omega = 1$) by some factor N. The frequency of that wave will decrease by factor 1/N. If we still want to build the same function, we now need a new frequency to step in which will be an Nth harmonic relative to the new wave. For higher original harmonics. r/N keeps track of the new harmonic's frequency (r itself no longer does, it only tells us the harmonic relative to N. If we want actual frequncy info, we need r/N correcting for N), which we shall label $p = r/N$. Rather, if we are talking about time, p actually is just angular frequency $\omega = 2 \pi / t$ or $2\pi f$. P is the equivalent to frequency without time, over space or whatever other variable. This actually makes me realise frequency is essentially just an index for a given basic frequency 1hz or an angular frequency of $2 \pi$ per second. Frequency is just a continuous labelling of harmonics of 1 hz!
+
+As N goes to infinity, p becomes a continuous variable. We replace $\alpha_r$ with $g(p)$. I.E, we want to build the function based off frequencies, not harmonics. Harmonics are discrete.
+
+$g(p)$ is really a measure of density. I.E, as N gets higher, the number of terms "around" a small change in r gets higher in proportion to N. So we use dp to get from density to sum.
+
+$F(z) = F(e^{\frac{i\omega\chi}{N}})=f(e^{i\chi p})$:
+
+We then integrate:
+$$\int_{-\infty}^{\infty}g(p)e^{i\chi p}dp$$
+
+If we scale by ${2 \pi }^{-\frac{1}{2}}$, then:
+$${(2 \pi)}^{-\frac{1}{2}} \int_{-\infty}^{\infty}g(p)e^{i\chi p}dp = {(2 \pi)}^{-\frac{1}{2}} \int_{-\infty}^{\infty}g(p)e^{-i\chi p}dp$$
+
+These are fourier transforms of eachother.
+
+A function has a positive frequency if g(p) = 0 for for all p > 0. This is convention. -iwt associate positive frequencies.
+
+A hyperfunction is defined on some segment of the real number line $\gamma$, representing the jump between two holomorphic functions f and g on either side of the real line in open regions R and R+ (open regions include boundary). We can even have R and R+ be part of the same region as long as it contains $\gamma$(I.E, f and g are different parts of a single function) A hyperfunction (or jump) is given by the pair of functions (f, g). We say that (f, g) = (f +h, g + h) (by definition) because we are only conertned with difference. The hyperfunction is in some sense an equivalence class. I.E, the set of all things defined to evaluate to the same thing, or are equivalent in some way. Fractions are an equivalence class {1/2, 2/4, 3/6 . . .} and so on.
+
+Properties of hyperfunctions:
+if (f, g) = (f1, g1), then f - f1 and g - g1 = h.
+We can define sum, product and derivative of two (different) hyperfunctions:
+(f, g) + (f2, g2) = (f + f2, g + g2)
+d(f, g)/dz = (df/dz, dg/dz)
+
+If we have q be some holomorphic function on $\gamma$, then q(f, g) = (qf, qg) (product).
+q itself if the same as (q, 0) = (o, -q).
+
+Okay: an example. The heavsyide step function (0 for x < 0 and 1 for x > 0) can be expressed as the hyper function:
+
+$$(\frac{1}{2 \pi i} \log z, \frac{1}{2 \pi i} \log z - 1)$$
+
+Why is this? Well, for $\gamma > 0$, log z converges to log x (the real part) as each function approaches the real line. For instance, for log z in the top half of the complex plane, $z \approx xe^{i\theta}$ where theta tends to zero, so $\log z \approx \log x + i\theta$ which goes to log x as theta goes to zero. Similarly in the bottom half, $z \approx xe^{i\theta}$ where theta also tends to zero (but from the negative direction) $\log z \approx \log x + i\theta$ which goes to log x as theta goes to zero since there is no branch cut from these two directions. The difference between these two functions just becomes 1 (the rest cancels out).
+
+However, when x < 1 something crazy happens. Now  $z \approx xe^{i\theta}$ as theta goes to $\pm \pi$ respectively. So the bottom function, $\log z \approx log(x) + i \theta$ as theta tends to - pi. So, log(x) - pi. But the top goes to log(x) + pi! (approaching from positive).
