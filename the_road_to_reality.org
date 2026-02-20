@@ -79,11 +79,7 @@ In hyperbolic, squares angles will not be equal to a right angle, and in fact th
 ** 2.6 Historical Aspects of Hyperbolic Geometry
 Saccheri tried to prove the fifth postulate from the other four in 1733, ultimately this was a failure. He tried to use proof by contradiction, but instead found a consistant geometry. Penrose thinks which anything which is consistant has a sort of mathematical, platonic reality.
 
-Lambert proposed that such geometry can exist on a "sphere of imaginary radius" I.E, one whose squared radius is negative.
-
-In this way -C becoms the "gaussian curvature" of the hyperbolic plane. Notice that this formula:
-$$\pi -(\alpha + \beta + \gamma ) = CA$$
-describing area on a hyperbolic plane, and this formula:
+Lambert proposed that such geometry
 $$\frac{(\alpha + \beta + \gamma ) - \pi}{R^2} = A$$
 Which describes the area of triangles on a sphere are very similar. In some sense, if we let R = i, we get the other. I.E, an imaginary radius of the sphere. Hense, /pseudo radius/.
 
@@ -298,8 +294,6 @@ w = 1/z and z = 1/w maps coordinate lines to circles (circle to circle, becuase 
 
 This is a stereographic projection! Z plane equatorial. Project from north/south pole to other side of sphere. We get the real line as a real circle. Epic. The sphere is a reiman sphere.
 
-: NGL the whole projection thing I don't entirely get
-
 Reimann sphere is compact, spiral not. If a branch point is of a finite order it can be made compact (like torus) by mapping infinities to one another.
 
 Classification of Reimann surfaces:
@@ -348,7 +342,7 @@ $$F(z) = \sum \alpha_r z^r$$
 Where $a_r = \alpha_n + \alpha_{-n}$ and $b_n = i\alpha_n - i\alpha_{-n}$ and $c = \alpha_0$.
 (this result just comes from considering that the compliment of a complex number just negates the imaginary component)
 
-Then there's a load of shit about considering fourier series as being defined on a cicle (producing periodicity) instead of a plane. The period just being a circumference. Since the argument gives us the relative magnitude of a point. This can then be extended to a Reimann sphere in a way which I do not understand. You get an annulus of convergence. I should return to this but on the first pass I will skip it.
+Then there's a load of stuff about considering fourier series as being defined on a cicle (producing periodicity) instead of a plane. The period just being a circumference. Since the argument gives us the relative magnitude of a point. This can then be extended to a Reimann sphere in a way which I do not understand. You get an annulus of convergence. I should return to this but on the first pass I will skip it.
 
 Now we consider the Fourier transform: this is just when our period l tends to infinity. This removes the need of having periodicity, and instead have "surprising" signals.
 
